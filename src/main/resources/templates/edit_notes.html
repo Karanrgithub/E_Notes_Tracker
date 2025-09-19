@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+     th:replace="~{base::Layout(~{::title}, ~{::section})}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Edit page</title>
+  <!-- Link to CSS -->
+  <link rel="stylesheet" href="style.css" />
+  
+  
+  
+</head>
+<body>
+
+	<section>
+
+		<div class="container mt-5">
+				  <div class="card shadow-sm rounded-3">
+				    <div class="card-body">
+				      <h4 class="card-title mb-4">Edit Note</h4>
+					  
+					  
+					  <th:block th:if="${session.msg}">
+					  		<p class="text-center text-success">[[${session.msg}]]</p>
+					  								
+					  <th:block th:text="${@userServiceImpl.removeSessionMessage()}">
+					  									
+					  </th:block>
+					  								
+					</th:block>
+					  							
+
+				      <form method="post" action="/user/updatenotes">
+				        <div class="mb-3">
+				          <label for="title" class="form-label">Note Title</label>
+				          <input th:value="${notes.title}" type="text" class="form-control" id="title" name="title" placeholder="Enter note title" required>
+				        </div>
+
+				        <div class="mb-3">
+				          <label for="description" class="form-label">Description</label>
+				          <textarea class="form-control" id="description" name="description" rows="4" placeholder="Enter note description" required>[[${notes.description}]]</textarea>
+				        </div>
+
+						<input type="hidden" name="id" th:value="${notes.id}">
+				        <button type="submit" class="btn btn-primary">Update</button>
+				      </form>
+				    </div>
+				  </div>
+				</div>
+
+		
+		
+	</section>
+ 
+	
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+     th:replace="~{base::Layout(~{::title}, ~{::section})}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>base page</title>
+  <!-- Link to CSS -->
+  <link rel="stylesheet" href="style.css" />
+  
+  
+  
+  
+</head>
+<body>
+
+	<section>
+		
+		<div class="container mt-5">
+		  <div class="card shadow-sm rounded-3">
+		    <div class="card-body">
+		      <h4 class="card-title mb-4">Add New Note</h4>
+			  
+			  <th:block th:if="${session.msg}">
+				<p class="text-center text-success fs-2">[[${session.msg}]]</p>
+				<th:block th:text="${@userServiceImpl.removeSessionMessage()}"></th:block>
+			  </th:block>
+
+		      <form method="post" th:action="saveNotes" th:object="${note}">
+		        <div class="mb-3">
+		          <label for="title" class="form-label">Note Title</label>
+		          <input type="text" class="form-control" id="title" name="title" placeholder="Enter note title" required>
+		        </div>
+
+		        <div class="mb-3">
+		          <label for="description" class="form-label">Description</label>
+		          <textarea class="form-control" id="description" name="description" rows="4" placeholder="Enter note description" required></textarea>
+		        </div>
+
+		        <button type="submit" class="btn btn-primary">Add Note</button>
+		      </form>
+		    </div>
+		  </div>
+		</div>
+
+		
+		
+	</section>
+ 
+	
+</body>
+</html>

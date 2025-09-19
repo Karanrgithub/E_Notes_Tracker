@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+     th:replace="~{base::Layout(~{::title}, ~{::section})}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Login page</title>
+  <!-- Link to CSS -->
+  <link rel="stylesheet" href="style.css" />
+  
+  
+  
+</head>
+<body>
+
+	<section>
+		<div class="container mt-3">
+					<div class="row">
+						<div class="col-md-6 offset-md-3">
+							<div class="card">
+								<div class="card-header text-center">
+									<h2>Login Page</h2>
+								</div>
+								
+								
+								<th:block th:if="${param.error}">
+									<p class="text-center text-danger fs-5">[[${session.SPRING_SECURITY_LAST_EXCEPTION.message}]]</p>
+								</th:block>
+								
+								
+								<th:block th:if="${param.logout}">
+									<p class="text-center text-success fs-5">LogOut Successfully</p>
+								</th:block>
+								
+								<div class="card-body">
+									<form action="userlogin" method="post">
+									            
+												
+									            <!-- Email -->
+									            <div class="mb-3">
+									              <label for="email" class="form-label">Email address</label>
+									              <input type="email" class="form-control" id="email" placeholder="example@email.com" required name="username">
+									            </div>
+												
+										
+									            <!-- Password -->
+									            <div class="mb-3">
+									              <label for="password" class="form-label">Password</label>
+									              <input type="password" class="form-control" id="password" placeholder="Enter a strong password" required name="password">
+									            </div>
+
+									            <!-- Submit Button -->
+									            <div class="d-grid mt-4">
+									              <button type="submit" class="btn btn-primary btn-lg rounded-pill">Login</button>
+									            </div>
+									     </form>
+								</div>
+								<div class="card-footer text-center">
+									<p class="fs-6">
+										Don't have and Account
+										<a href="register" class="text-decoration-none">Register</a>
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+	</section>
+ 
+	
+</body>
+</html>
